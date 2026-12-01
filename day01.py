@@ -1,14 +1,17 @@
-from aoc import AocData
 from collections import defaultdict
+from math import prod
+
+from aoc import AocData
+
 
 data = AocData(1)
 
-counts = defaultdict(lambda: 0)
+counts = defaultdict(int)
 
 for l in data.lines():
     counts[int(l)] += 1
 
-top3 = sorted(counts.items(), key=lambda n: n[1], reverse=True)        
+top = sorted(counts.items(), key=lambda n: n[1], reverse=True)        
 
-print(top3[0][0] * top3[1][0] * top3[2][0])
-print(top3[-1][0] * top3[-2][0] * top3[-3][0])
+print(prod([value for value, _ in top][:3]))
+print(prod([value for value, _ in top][-3:]))

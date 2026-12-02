@@ -78,5 +78,8 @@ class AocData:
 
         return res
 
-    def text(self, small: bool = False) -> str:
-        return self.get_raw(small=small)
+    def text(self, *, small: bool = False, strip_whitespace: bool = False) -> str:
+        text = self.get_raw(small=small)
+        if strip_whitespace:
+            text = text.strip()
+        return text

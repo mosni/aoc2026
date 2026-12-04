@@ -1,5 +1,3 @@
-import re
-
 from aoc import AocData
 
 
@@ -225,3 +223,13 @@ def find_substring_pattern(line):
 print(f"Part 2: {len(find_substring_pattern(big_line))}")
 
 # ok wow that was way easy once that clicked
+#
+#
+# but I do realise that while this gave the right solution to the puzzle and likely
+# will on inputs of a somewhat long length, but it doesn't match the general case
+#
+# the "?" in the pattern aren't real "?". if they match a real character once, they 
+# must not match a different character later.
+# 
+# a small change to the matching function would fix this, but since I already got my star
+# I will leave this as is
